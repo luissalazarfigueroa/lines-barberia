@@ -288,6 +288,7 @@ section {
 
 /* ─── CAJA CON SOMBRA (cards, resumen, datos) ────────────────────────────── */
 .blog-card,
+.gallery-card,
 .service-card,
 .data-pill,
 .summary-box,
@@ -682,6 +683,36 @@ footer {
   font-size: var(--fs-sm);
   line-height: 1.75;
 }
+.about-title {
+  margin-bottom: var(--space-md) !important;
+}
+.about-split-text {
+  border-bottom: var(--line);
+}
+.about-split-media {
+  min-height: 360px;
+  overflow: hidden;
+  border-bottom: var(--line);
+}
+.about-split-img {
+  display: block;
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+}
+@media (min-width: 992px) {
+  .about-split-text {
+    border-right: var(--line);
+  }
+  .about-split-media {
+    min-height: 520px;
+  }
+  .about-split-img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+  }
+}
 .about-tag {
   --shadow-offset: 4px;
   padding: 8px 16px;
@@ -691,6 +722,114 @@ footer {
   text-transform: uppercase;
   color: var(--main-color);
   background: var(--color-bg-beige);
+}
+
+/* ─── WHY LINES (bloque lúdico en Home) ──────────────────────────────────── */
+.why-title {
+  margin-bottom: var(--space-sm) !important;
+  line-height: 1.04 !important;
+}
+.why-highlight {
+  display: inline-block;
+  margin-top: 0.08em;
+  padding: 0.04em 0.24em 0.08em;
+  color: var(--light-color);
+  background: var(--color-primary);
+  border: var(--line);
+  box-shadow: 4px 4px 0 var(--main-color);
+  transform: rotate(-1.5deg);
+}
+.why-lead {
+  max-width: 54ch;
+  margin-bottom: var(--space-md);
+  font-size: var(--fs-md);
+  line-height: 1.5;
+  opacity: 0.85;
+}
+.why-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+.why-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  padding: 20px 18px;
+  background: var(--color-paper);
+  border: var(--line);
+  box-shadow: 5px 5px 0 var(--shadow-color);
+  transition:
+    transform var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out);
+}
+.why-card--teal {
+  --shadow-color: var(--color-primary);
+}
+.why-card--terracotta {
+  --shadow-color: var(--color-accent);
+}
+.why-card--ink {
+  --shadow-color: var(--main-color);
+}
+.why-card:hover {
+  transform: translate(-3px, -5px) rotate(0deg);
+  box-shadow: 8px 8px 0 var(--shadow-color);
+}
+.why-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: var(--line);
+  background: var(--color-bg-beige);
+  color: var(--main-color);
+}
+.why-card--teal .why-icon {
+  background: rgb(47 93 91 / 0.14);
+  color: var(--color-primary-dk);
+}
+.why-card--terracotta .why-icon {
+  background: rgb(181 82 60 / 0.14);
+  color: var(--color-accent-dk);
+}
+.why-card h3 {
+  margin: 0;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semi-bold);
+  line-height: 1.15;
+}
+.why-card p {
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  opacity: var(--muted);
+}
+@media (min-width: 576px) and (max-width: 1199px) {
+  .why-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .why-item:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 1200px) {
+  .why-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+  }
+  .why-card--teal {
+    transform: rotate(-1.2deg);
+  }
+  .why-card--terracotta {
+    transform: translateY(8px) rotate(1deg);
+  }
+  .why-card--ink {
+    transform: rotate(-0.8deg);
+  }
 }
 
 /* ─── BARBEROS ───────────────────────────────────────────────────────────── */
@@ -1189,6 +1328,104 @@ footer {
   opacity: var(--muted);
 }
 
+/* ─── GALLERY GRID & CARD (portafolio / galería de cortes) ──────────────── */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  row-gap: clamp(36px, 5vw, 56px);
+  max-width: 1360px;
+  margin-inline: auto;
+}
+.gallery-card {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  overflow: hidden;
+  color: var(--main-color);
+  background: var(--color-paper);
+  transition:
+    transform var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out);
+}
+.gallery-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: calc(var(--shadow-offset) + 3px) calc(var(--shadow-offset) + 3px) 0 var(--shadow-color);
+}
+.gallery-card-img {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--color-bg-beige);
+  border-bottom: var(--line);
+}
+.gallery-item:nth-child(even) .gallery-card-img {
+  aspect-ratio: 5 / 6;
+}
+.gallery-card-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.gallery-card:hover .gallery-card-img img {
+  transform: scale(1.04);
+}
+.gallery-card-body {
+  padding: 22px 24px;
+}
+.gallery-card-body h3 {
+  margin: 0 0 8px;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-medium);
+  line-height: 1.2;
+  color: var(--main-color);
+}
+.gallery-card-body p {
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+  opacity: var(--muted);
+}
+@media (min-width: 768px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(28px, 4vw, 48px);
+    row-gap: clamp(44px, 6vw, 72px);
+    align-items: start;
+  }
+}
+@media (min-width: 768px) and (max-width: 991px) {
+  .gallery-item:nth-child(even) {
+    margin-top: clamp(36px, 5vw, 56px);
+  }
+}
+@media (min-width: 992px) {
+  .gallery-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(36px, 4.5vw, 68px);
+    row-gap: clamp(56px, 7vw, 96px);
+  }
+  .gallery-item:nth-child(6n + 1) {
+    margin-top: 0;
+  }
+  .gallery-item:nth-child(6n + 2) {
+    margin-top: clamp(52px, 6vw, 88px);
+  }
+  .gallery-item:nth-child(6n + 3) {
+    margin-top: clamp(18px, 2.4vw, 36px);
+  }
+  .gallery-item:nth-child(6n + 4) {
+    margin-top: clamp(24px, 3vw, 44px);
+  }
+  .gallery-item:nth-child(6n + 5) {
+    margin-top: clamp(60px, 6.8vw, 96px);
+  }
+  .gallery-item:nth-child(6n + 6) {
+    margin-top: -12px;
+  }
+}
+
 /* ─── PRECIO ─────────────────────────────────────────────────────────────── */
 .product-price-row {
   margin-top: 14px;
@@ -1254,7 +1491,6 @@ footer {
 }
 .service-card h3 {
   margin-bottom: 10px;
-  padding-right: 3ch;
   font-size: var(--fs-md);
   font-weight: var(--fw-medium);
 }
@@ -1797,6 +2033,10 @@ footer {
   .about-line {
     font-size: var(--fs-md);
     line-height: clamp(22px, 4.5vw, 36px);
+  }
+
+  #about-experimental .h-100-min {
+    min-height: 340px !important;
   }
 
   .blog-row {

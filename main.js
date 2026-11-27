@@ -34,7 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
       e.preventDefault();
 
       // Cierra el menú móvil de Bootstrap si está abierto
-      const collapse = document.querySelector("#navbarNav.show");
+      const collapse = document.querySelector("#navbarContent.show");
       if (collapse) {
         bootstrap.Collapse.getInstance(collapse)?.hide();
       }
@@ -43,31 +43,34 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Marca el nav-link activo según la sección visible
+  // Marca el nav-link activo según la sección visible (solo si el nav usa múltiples anclas)
   const navLinks = document.querySelectorAll(".nav-link");
+  const hashLinks = document.querySelectorAll('.nav-link[href^="#"]');
   const sections = document.querySelectorAll("section[id]");
 
-  ScrollTrigger.create({
-    scroller: scrollerEl,
-    onUpdate: () => {
-      const scrollY = smoother.scrollTop();
+  if (hashLinks.length > 1 && sections.length) {
+    ScrollTrigger.create({
+      scroller: scrollerEl,
+      onUpdate: () => {
+        const scrollY = smoother.scrollTop();
 
-      sections.forEach((section) => {
-        const top = section.offsetTop - navOffset - 10;
-        const bottom = top + section.offsetHeight;
+        sections.forEach((section) => {
+          const top = section.offsetTop - navOffset - 10;
+          const bottom = top + section.offsetHeight;
 
-        if (scrollY >= top && scrollY < bottom) {
-          const id = section.getAttribute("id");
-          navLinks.forEach((link) => {
-            link.classList.toggle(
-              "active",
-              link.getAttribute("href") === `#${id}`,
-            );
-          });
-        }
-      });
-    },
-  });
+          if (scrollY >= top && scrollY < bottom) {
+            const id = section.getAttribute("id");
+            navLinks.forEach((link) => {
+              link.classList.toggle(
+                "active",
+                link.getAttribute("href") === `#${id}`,
+              );
+            });
+          }
+        });
+      },
+    });
+  }
 
   // Nota: el color del logo al hacer scroll ahora lo maneja el CSS
   // (#navbar.scrolled .nav-logo svg) vía initBasicNav() más abajo.
