@@ -15,6 +15,9 @@
   </head>
 
   <body>
+    <!-- Máscara de transición entre páginas (ver style.css y main.js) -->
+    <div class="page-mask" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 711.16 114.85" class="page-mask-logo" aria-hidden="true"><rect x="213.82" y="23.22" width="12.99" height="65.98" rx="1.49"/><path d="M133.84,76.21h-25.16V24.71c0-.82-.67-1.49-1.49-1.49h-10.01c-.82,0-1.49.67-1.49,1.49v63c0,.82.67,1.49,1.49,1.49h36.66c.82,0,1.49-.67,1.49-1.49v-10.01c0-.82-.67-1.49-1.49-1.49Z"/><rect y="56.56" width="36.14" height="12.99" rx="1.49"/><rect x="675.02" y="56.56" width="36.14" height="12.99" rx="1.49"/><path d="M489.55,23.22h-36.66c-.82,0-1.49.67-1.49,1.49v63c0,.82.67,1.49,1.49,1.49h36.66c.82,0,1.49-.67,1.49-1.49v-10.01c0-.82-.67-1.49-1.49-1.49h-25.16v-13.18h20.44c.44,0,.8-.36.8-.8v-11.4c0-.44-.36-.8-.8-.8h-20.44v-13.83h25.16c.82,0,1.49-.67,1.49-1.49v-10.01c0-.82-.67-1.49-1.49-1.49Z"/><path d="M381.06,0l-53.55,64.44c-.38.45-1.11.19-1.11-.4V11.76c0-.82-.67-1.49-1.49-1.49h-16.05c-.82,0-1.49.67-1.49,1.49v101.98c0,1.03,1.29,1.5,1.95.7l51.62-62.12c.38-.45,1.11-.19,1.11.4v52.66c0,.82.67,1.49,1.49,1.49h16.05c.82,0,1.49-.67,1.49-1.49V0Z"/><path d="M584.77,40.31c0-3.84,4.21-7.15,9.55-7.15,4.79,0,7.22,2.09,9.61,4.26.42.38,1.07.34,1.44-.09l6.48-7.49c.36-.42.31-1.03-.09-1.41-3.08-2.83-7.59-7.85-18.09-7.85-12.43,0-21.75,9.98-21.75,19.96,0,18.25,30.45,20.41,30.45,31.63,0,5.2-5.71,7.36-11.07,7.36-4.96,0-10.01-3.05-13.42-6.15-.44-.4-1.1-.35-1.47.11l-6.52,8.29c-.32.41-.29.99.1,1.35,2.87,2.67,9.57,8.86,21.81,8.86,8.47,0,23.3-4.43,23.3-19.88,0-19.9-30.33-22.68-30.33-31.81Z"/></svg></div>
+
     <nav id="navbar" class="navbar navbar-expand-lg fixed-top">
       <div class="container-fluid px-4 px-lg-5">
         <a class="navbar-brand nav-logo" href="../index.html#hero">
@@ -28,11 +31,18 @@
             <path d="M584.77,40.31c0-3.84,4.21-7.15,9.55-7.15,4.79,0,7.22,2.09,9.61,4.26.42.38,1.07.34,1.44-.09l6.48-7.49c.36-.42.31-1.03-.09-1.41-3.08-2.83-7.59-7.85-18.09-7.85-12.43,0-21.75,9.98-21.75,19.96,0,18.25,30.45,20.41,30.45,31.63,0,5.2-5.71,7.36-11.07,7.36-4.96,0-10.01-3.05-13.42-6.15-.44-.4-1.1-.35-1.47.11l-6.52,8.29c-.32.41-.29.99.1,1.35,2.87,2.67,9.57,8.86,21.81,8.86,8.47,0,23.3-4.43,23.3-19.88,0-19.9-30.33-22.68-30.33-31.81Z"/>
           </svg>
         </a>
-        <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="custom-toggler-icon"></span>
-          <span class="custom-toggler-icon"></span>
-          <span class="custom-toggler-icon"></span>
-        </button>
+        <div class="nav-actions ms-auto order-lg-last">
+          <a class="nav-cart" href="carrito.html" aria-current="page" aria-label="Carrito: 2 productos">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.5h2.6l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 7.5H6"/><circle cx="9.5" cy="20" r="1.2"/><circle cx="17.5" cy="20" r="1.2"/></svg>
+            <span class="nav-cart-count">2</span>
+          </a>
+          <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Abrir menú">
+            <span class="custom-toggler-icon"></span>
+            <span class="custom-toggler-icon"></span>
+            <span class="custom-toggler-icon"></span>
+          </button>
+        </div>
+
         <div class="collapse navbar-collapse" id="navbarContent">
           <ul class="navbar-nav ms-auto mb-2 mb-lg-0 nav-links align-items-lg-center">
             <li class="nav-item"><a class="nav-link" href="../index.html#about-experimental" data-nav>Nosotros</a></li>
@@ -42,7 +52,7 @@
             <li class="nav-item"><a class="nav-link" href="../index.html#galeria" data-nav>Galería</a></li>
             <li class="nav-item"><a class="nav-link" href="../blog/index.html" data-nav>Blog</a></li>
             <li class="nav-item ms-lg-4 mt-3 mt-lg-0">
-              <a class="nav-cta" href="carrito.html">Carrito (2)</a>
+              <a class="nav-cta" href="https://weibook.co/linesw17" target="_blank" rel="noopener noreferrer">Agenda tu hora</a>
             </li>
           </ul>
         </div>
@@ -53,9 +63,9 @@
       <div id="smooth-content">
         <section class="brutal-section">
           <div class="px-margin">
-            <p class="section-label reveal-up">
-              <a href="../index.html">Inicio</a> / <a href="index.html">Tienda</a> / Carrito
-            </p>
+            <nav class="crumbs reveal-up" aria-label="Ruta">
+              <a href="../index.html">Inicio</a><span aria-hidden="true">/</span><a href="index.html">Tienda</a><span aria-hidden="true">/</span><span aria-current="page">Carrito</span>
+            </nav>
             <h2 class="reveal-up">Tu Carrito</h2>
 
             <div class="row g-5 mt-1">
@@ -136,7 +146,7 @@
                     <span class="fw-bold text-uppercase">Total</span>
                     <span class="service-price service-price--lg">$19.150</span>
                   </div>
-                  <a href="checkout.html" class="btn btn-lines-dark w-100 justify-content-center d-flex">
+                  <a href="checkout.html" class="btn btn-lines btn-lg-action w-100">
                     Ir a pagar
                   </a>
                 </div>
@@ -193,11 +203,10 @@
               </div>
 
               <div class="col-12 col-lg-1 d-flex align-items-end justify-content-lg-end mt-4 mt-lg-0">
-                 <a href="https://instagram.com/linesbarberia" target="_blank" rel="noopener noreferrer" class="btn btn-lines ig-circle-btn reveal-up">
-                   <svg viewBox="0 0 24 24">
+                 <a href="https://instagram.com/linesbarberia" target="_blank" rel="noopener noreferrer" class="btn btn-lines ig-circle-btn reveal-up" aria-label="Instagram de Lines">
+                   <svg viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
                    </svg>
-                   <span style="font-size: 12px; font-weight: bold;">IG</span>
                  </a>
               </div>
             </div>

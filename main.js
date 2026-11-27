@@ -197,8 +197,20 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ─── NAV ENTRADA ─────────────────────────────────────────────────────────────
-  gsap.from("nav", { y: -200, duration: 2 });
-  gsap.from(".navbar-brand", { y: -200, duration: 2 });
+  // Solo la primera vez que se llega al sitio en esta sesión de navegación;
+  // al pasar de una página a otra el nav ya está en su lugar.
+  // (Solo #navbar: "nav" a secas también movía las migas de pan.)
+  let firstVisit = true;
+  try {
+    firstVisit = !sessionStorage.getItem("lines:visited");
+    sessionStorage.setItem("lines:visited", "1");
+  } catch (e) {
+    /* almacenamiento bloqueado: se anima siempre */
+  }
+  if (firstVisit) {
+    gsap.from("#navbar", { y: -200, duration: 2 });
+    gsap.from(".navbar-brand", { y: -200, duration: 2 });
+  }
 
   // ─── SPLIT TEXT BAJADA ───────────────────────────────────────────────────────
   if (document.querySelector(".bajada")) {
@@ -278,8 +290,10 @@ document.addEventListener("DOMContentLoaded", () => {
   if (document.querySelector("h1")) {
     gsap.from("h1", { scale: 0.9, duration: 3, ease: "power2.out" });
   }
-  if (document.querySelector(".btn-lines")) {
-    gsap.from(".btn-lines", {
+  // Solo el CTA del hero: ".btn-lines" a secas también movía otros botones
+  // (p. ej. "Agregar al carrito" quedaba desplazado 20px)
+  if (document.querySelector(".s-hero .btn-lines")) {
+    gsap.from(".s-hero .btn-lines", {
       y: 20,
       delay: 1,
       duration: 1,
@@ -486,3 +500,44 @@ document.addEventListener("DOMContentLoaded", () => {
 
   initBasicNav();
 });
+
+// ─── TRANSICIÓN ENTRE PÁGINAS (máscara) ──────────────────────────────────────
+// La entrada es CSS puro (.page-mask se recoge al cargar). Aquí solo la salida:
+// en links internos a otra página, la máscara tapa la pantalla y luego navega.
+// Independiente de GSAP para que la navegación nunca dependa de las animaciones.
+(() => {
+  const root = document.documentElement;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const LEAVE_MS = 650; // duración de mask-cover en style.css + margen
+
+  const isInternalPageLink = (a, e) => {
+    if (e.defaultPrevented || e.button !== 0) return false; // ya lo manejó otro (anclas #)
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return false; // abrir en pestaña nueva
+    if (a.target && a.target !== "_self") return false;
+    if (a.hasAttribute("download")) return false;
+    const raw = a.getAttribute("href") || "";
+    if (!raw || raw.startsWith("#") || /^(mailto|tel|javascript):/i.test(raw)) return false;
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin) return false;
+    // mismo documento con otro #hash: no es cambio de página
+    if (url.pathname === location.pathname && url.search === location.search) return false;
+    return true;
+  };
+
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a[href]");
+    if (!a || !isInternalPageLink(a, e) || reduceMotion.matches) return;
+    e.preventDefault();
+    if (root.classList.contains("is-leaving")) return; // doble clic
+    root.classList.add("is-leaving");
+    setTimeout(() => {
+      location.href = a.href;
+    }, LEAVE_MS);
+  });
+
+  // Volver con el botón "atrás" puede restaurar la página desde la caché
+  // (bfcache) con la máscara todavía puesta: se quita.
+  window.addEventListener("pageshow", (e) => {
+    if (e.persisted) root.classList.remove("is-leaving");
+  });
+})();

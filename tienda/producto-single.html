@@ -15,6 +15,9 @@
   </head>
 
   <body>
+    <!-- Máscara de transición entre páginas (ver style.css y main.js) -->
+    <div class="page-mask" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 711.16 114.85" class="page-mask-logo" aria-hidden="true"><rect x="213.82" y="23.22" width="12.99" height="65.98" rx="1.49"/><path d="M133.84,76.21h-25.16V24.71c0-.82-.67-1.49-1.49-1.49h-10.01c-.82,0-1.49.67-1.49,1.49v63c0,.82.67,1.49,1.49,1.49h36.66c.82,0,1.49-.67,1.49-1.49v-10.01c0-.82-.67-1.49-1.49-1.49Z"/><rect y="56.56" width="36.14" height="12.99" rx="1.49"/><rect x="675.02" y="56.56" width="36.14" height="12.99" rx="1.49"/><path d="M489.55,23.22h-36.66c-.82,0-1.49.67-1.49,1.49v63c0,.82.67,1.49,1.49,1.49h36.66c.82,0,1.49-.67,1.49-1.49v-10.01c0-.82-.67-1.49-1.49-1.49h-25.16v-13.18h20.44c.44,0,.8-.36.8-.8v-11.4c0-.44-.36-.8-.8-.8h-20.44v-13.83h25.16c.82,0,1.49-.67,1.49-1.49v-10.01c0-.82-.67-1.49-1.49-1.49Z"/><path d="M381.06,0l-53.55,64.44c-.38.45-1.11.19-1.11-.4V11.76c0-.82-.67-1.49-1.49-1.49h-16.05c-.82,0-1.49.67-1.49,1.49v101.98c0,1.03,1.29,1.5,1.95.7l51.62-62.12c.38-.45,1.11-.19,1.11.4v52.66c0,.82.67,1.49,1.49,1.49h16.05c.82,0,1.49-.67,1.49-1.49V0Z"/><path d="M584.77,40.31c0-3.84,4.21-7.15,9.55-7.15,4.79,0,7.22,2.09,9.61,4.26.42.38,1.07.34,1.44-.09l6.48-7.49c.36-.42.31-1.03-.09-1.41-3.08-2.83-7.59-7.85-18.09-7.85-12.43,0-21.75,9.98-21.75,19.96,0,18.25,30.45,20.41,30.45,31.63,0,5.2-5.71,7.36-11.07,7.36-4.96,0-10.01-3.05-13.42-6.15-.44-.4-1.1-.35-1.47.11l-6.52,8.29c-.32.41-.29.99.1,1.35,2.87,2.67,9.57,8.86,21.81,8.86,8.47,0,23.3-4.43,23.3-19.88,0-19.9-30.33-22.68-30.33-31.81Z"/></svg></div>
+
     <nav id="navbar" class="navbar navbar-expand-lg fixed-top">
       <div class="container-fluid px-4 px-lg-5">
         <a class="navbar-brand nav-logo" href="../index.html#hero">
@@ -28,11 +31,18 @@
             <path d="M584.77,40.31c0-3.84,4.21-7.15,9.55-7.15,4.79,0,7.22,2.09,9.61,4.26.42.38,1.07.34,1.44-.09l6.48-7.49c.36-.42.31-1.03-.09-1.41-3.08-2.83-7.59-7.85-18.09-7.85-12.43,0-21.75,9.98-21.75,19.96,0,18.25,30.45,20.41,30.45,31.63,0,5.2-5.71,7.36-11.07,7.36-4.96,0-10.01-3.05-13.42-6.15-.44-.4-1.1-.35-1.47.11l-6.52,8.29c-.32.41-.29.99.1,1.35,2.87,2.67,9.57,8.86,21.81,8.86,8.47,0,23.3-4.43,23.3-19.88,0-19.9-30.33-22.68-30.33-31.81Z"/>
           </svg>
         </a>
-        <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="custom-toggler-icon"></span>
-          <span class="custom-toggler-icon"></span>
-          <span class="custom-toggler-icon"></span>
-        </button>
+        <div class="nav-actions ms-auto order-lg-last">
+          <a class="nav-cart" href="carrito.html" aria-label="Carrito: 2 productos">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.5h2.6l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 7.5H6"/><circle cx="9.5" cy="20" r="1.2"/><circle cx="17.5" cy="20" r="1.2"/></svg>
+            <span class="nav-cart-count">2</span>
+          </a>
+          <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Abrir menú">
+            <span class="custom-toggler-icon"></span>
+            <span class="custom-toggler-icon"></span>
+            <span class="custom-toggler-icon"></span>
+          </button>
+        </div>
+
         <div class="collapse navbar-collapse" id="navbarContent">
           <ul class="navbar-nav ms-auto mb-2 mb-lg-0 nav-links align-items-lg-center">
             <li class="nav-item"><a class="nav-link" href="../index.html#about-experimental" data-nav>Nosotros</a></li>
@@ -42,7 +52,7 @@
             <li class="nav-item"><a class="nav-link" href="../index.html#galeria" data-nav>Galería</a></li>
             <li class="nav-item"><a class="nav-link" href="../blog/index.html" data-nav>Blog</a></li>
             <li class="nav-item ms-lg-4 mt-3 mt-lg-0">
-              <a class="nav-cta" href="carrito.html">Carrito (2)</a>
+              <a class="nav-cta" href="https://weibook.co/linesw17" target="_blank" rel="noopener noreferrer">Agenda tu hora</a>
             </li>
           </ul>
         </div>
@@ -51,86 +61,108 @@
 
     <div id="smooth-wrapper">
       <div id="smooth-content">
-        <section class="brutal-section">
+        <section class="brutal-section pdp">
           <div class="px-margin">
-            <p class="section-label reveal-up">
-              <a href="../index.html">Inicio</a> / <a href="index.html">Tienda</a> / Cera Modeladora
-            </p>
+            <nav class="crumbs reveal-up" aria-label="Ruta">
+              <a href="../index.html">Inicio</a><span aria-hidden="true">/</span><a href="index.html">Tienda</a><span aria-hidden="true">/</span><span aria-current="page">Cera Modeladora</span>
+            </nav>
 
             <div class="row g-5">
               <!-- Galería -->
               <div class="col-lg-6 reveal-up">
-                <div class="article-cover article-cover--contain mb-0">
-                  <img id="mainProductImg" src="../img/cera.png" alt="Cera Modeladora" />
-                </div>
-                <div class="thumb-row">
-                  <div class="thumb-item active"><img src="../img/cera.png" alt="Cera Modeladora - vista 1" /></div>
-                  <div class="thumb-item"><img src="../img/img-1.png" alt="Cera Modeladora - vista 2" /></div>
-                  <div class="thumb-item"><img src="../img/img-2.png" alt="Cera Modeladora - vista 3" /></div>
+                <div class="pdp-gallery">
+                  <figure class="pdp-stage">
+                    <span class="tag-pill">-15%</span>
+                    <img id="mainProductImg" src="../img/cera.png" alt="Cera Modeladora" />
+                  </figure>
+                  <div class="pdp-thumbs">
+                    <button type="button" class="thumb-item active" aria-label="Ver imagen 1"><img src="../img/cera.png" alt="" /></button>
+                    <button type="button" class="thumb-item" aria-label="Ver imagen 2"><img src="../img/img-1.png" alt="" /></button>
+                    <button type="button" class="thumb-item" aria-label="Ver imagen 3"><img src="../img/img-2.png" alt="" /></button>
+                  </div>
                 </div>
               </div>
 
               <!-- Info producto -->
-              <div class="col-lg-6 reveal-up">
-                <p class="blog-cat">Ceras y pomadas</p>
-                <h1 class="article-title article-title--sm">Cera Modeladora</h1>
+              <div class="col-lg-5 offset-lg-1">
+                <div class="pdp-info reveal-up">
+                  <p class="blog-cat">Ceras y pomadas</p>
+                  <h1 class="pdp-title">Cera Modeladora</h1>
 
-                <div class="mb-md">
-                  <span class="price-old">$9.000</span>
-                  <span class="service-price service-price--lg">$7.650</span>
-                  <span class="tag-pill tag-pill--inline">-15%</span>
-                </div>
-
-                <p>
-                  Fijación fuerte y acabado mate. Ideal para dar textura sin
-                  dejar residuos ni brillo. Se aplica en pelo seco o
-                  semihúmedo, en pequeñas cantidades.
-                </p>
-
-                <form class="d-flex align-items-center gap-3 mt-lg" onsubmit="return false">
-                  <div class="qty-box">
-                    <label class="form-label" for="qty">Cantidad</label>
-                    <input type="number" id="qty" class="form-control" value="1" min="1" />
+                  <div class="pdp-price">
+                    <span class="pdp-price-now">$7.650</span>
+                    <span class="price-old">$9.000</span>
+                    <span class="pdp-save">Ahorras $1.350</span>
                   </div>
-                  <a href="carrito.html" class="btn btn-lines-dark d-inline-flex align-items-center mt-lg">
-                    Agregar al carrito
-                  </a>
-                </form>
 
-                <ul class="list-unstyled mt-lg text-mono-sm opacity-75">
-                  <li>SKU: LN-CERA-01</li>
-                  <li>Categoría: Ceras y pomadas</li>
-                  <li>Disponibilidad: En stock</li>
-                </ul>
-              </div>
-            </div>
+                  <p class="pdp-lead">
+                    Fijación fuerte y acabado mate. Ideal para dar textura sin
+                    dejar residuos ni brillo. Se aplica en pelo seco o
+                    semihúmedo, en pequeñas cantidades.
+                  </p>
 
-            <!-- Tabs -->
-            <div class="row mt-xl">
-              <div class="col-12">
-                <ul class="nav nav-tabs reveal-up" id="productTabs" role="tablist">
-                  <li class="nav-item" role="presentation">
-                    <button class="nav-link active" id="desc-tab" data-bs-toggle="tab" data-bs-target="#desc-pane" type="button" role="tab">Descripción</button>
-                  </li>
-                  <li class="nav-item" role="presentation">
-                    <button class="nav-link" id="envio-tab" data-bs-toggle="tab" data-bs-target="#envio-pane" type="button" role="tab">Envío y devoluciones</button>
-                  </li>
-                </ul>
-                <div class="tab-content py-lg">
-                  <div class="tab-pane fade show active" id="desc-pane" role="tabpanel">
-                    <p class="text-measure">
-                      Formulada para dar control sin apelmazar. Textura mate,
-                      base al agua, fácil de retirar con shampoo. Rinde para
-                      más de 60 aplicaciones con una sola pasada de producto.
-                    </p>
-                  </div>
-                  <div class="tab-pane fade" id="envio-pane" role="tabpanel">
-                    <p class="text-measure">
-                      Retiro gratis en local (Av. Ossa 2176, Local 3). Envío
-                      a domicilio en Santiago disponible en 24–48 horas.
-                      Cambios y devoluciones dentro de 10 días con el
-                      producto sin abrir.
-                    </p>
+                  <form class="pdp-buy" action="carrito.html">
+                    <div class="pdp-qty">
+                      <button type="button" data-step="-1" aria-label="Quitar uno"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10" stroke="currentColor" stroke-width="1.5"/></svg></button>
+                      <input type="number" id="qty" name="qty" value="1" min="1" max="10" aria-label="Cantidad" />
+                      <button type="button" data-step="1" aria-label="Agregar uno"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M7 2v10" stroke="currentColor" stroke-width="1.5"/></svg></button>
+                    </div>
+                    <button type="submit" class="btn btn-lines btn-lg-action">
+                      Agregar al carrito
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                  </form>
+                  <p class="pdp-stock"><span class="pdp-dot" aria-hidden="true"></span>En stock · listo para retiro hoy</p>
+
+                  <ul class="pdp-perks">
+                    <li><strong>Retiro gratis</strong><span>Av. Ossa 2176, Local 3</span></li>
+                    <li><strong>Envío 24–48 h</strong><span>Santiago</span></li>
+                    <li><strong>Cambios 10 días</strong><span>Producto sin abrir</span></li>
+                  </ul>
+
+                  <dl class="pdp-meta">
+                    <div><dt>SKU</dt><dd>LN-CERA-01</dd></div>
+                    <div><dt>Categoría</dt><dd><a href="index.html">Ceras y pomadas</a></dd></div>
+                    <div><dt>Contenido</dt><dd>100 g</dd></div>
+                  </dl>
+
+                  <!-- Detalle -->
+                  <div class="pdp-details">
+                    <ul class="nav nav-tabs" id="productTabs" role="tablist">
+                      <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="desc-tab" data-bs-toggle="tab" data-bs-target="#desc-pane" type="button" role="tab" aria-controls="desc-pane" aria-selected="true">Descripción</button>
+                      </li>
+                      <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="uso-tab" data-bs-toggle="tab" data-bs-target="#uso-pane" type="button" role="tab" aria-controls="uso-pane" aria-selected="false">Modo de uso</button>
+                      </li>
+                      <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="envio-tab" data-bs-toggle="tab" data-bs-target="#envio-pane" type="button" role="tab" aria-controls="envio-pane" aria-selected="false">Envío<span class="d-none d-sm-inline"> y devoluciones</span></button>
+                      </li>
+                    </ul>
+                    <div class="tab-content pdp-tab-content">
+                      <div class="tab-pane fade show active" id="desc-pane" role="tabpanel" aria-labelledby="desc-tab">
+                        <p class="text-measure">
+                          Formulada para dar control sin apelmazar. Textura mate,
+                          base al agua, fácil de retirar con shampoo. Rinde para
+                          más de 60 aplicaciones con una sola pasada de producto.
+                        </p>
+                      </div>
+                      <div class="tab-pane fade" id="uso-pane" role="tabpanel" aria-labelledby="uso-tab">
+                        <ol class="pdp-steps text-measure">
+                          <li>Toma una cantidad del tamaño de una arveja.</li>
+                          <li>Calienta entre las palmas hasta que se vuelva traslúcida.</li>
+                          <li>Aplica de atrás hacia adelante y define con los dedos.</li>
+                        </ol>
+                      </div>
+                      <div class="tab-pane fade" id="envio-pane" role="tabpanel" aria-labelledby="envio-tab">
+                        <p class="text-measure">
+                          Retiro gratis en local (Av. Ossa 2176, Local 3). Envío
+                          a domicilio en Santiago disponible en 24–48 horas.
+                          Cambios y devoluciones dentro de 10 días con el
+                          producto sin abrir.
+                        </p>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -140,11 +172,17 @@
 
         <!-- ═══════════════════════ RELACIONADOS ═══════════════════════ -->
         <section class="brutal-section brutal-section-p0 bg-light">
-          <div class="pt-xl px-margin">
-            <p class="section-label reveal-up">/ También te puede interesar</p>
-          </div>
           <div class="px-margin py-xl">
-            <div class="row row-cols-1 row-cols-md-3 g-4">
+            <div class="row align-items-end">
+              <div class="col">
+                <p class="section-label reveal-up">/ Complementa tu rutina</p>
+                <h2 class="reveal-up">También te puede interesar</h2>
+              </div>
+              <div class="col-12 col-md-auto">
+                <a href="index.html" class="btn btn-lines-dark mt-4 mt-md-0 reveal-up">Ver tienda</a>
+              </div>
+            </div>
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
               <div class="col">
                 <a href="producto-single.html" class="blog-card reveal-up">
                   <div class="blog-card-img"><img src="../img/aceite.png" alt="Aceite para Barba" /></div>
@@ -173,7 +211,7 @@
                 <a href="producto-single.html" class="blog-card reveal-up">
                   <div class="blog-card-img"><img src="../img/locion.png" alt="Loción Post-Afeitado" /></div>
                   <div class="blog-card-body">
-                    <p class="blog-cat">Accesorios</p>
+                    <p class="blog-cat">Cuidado</p>
                     <h4>Loción Post-Afeitado</h4>
                     <div class="product-price-row">
                       <span class="service-price">$6.900</span>
@@ -233,11 +271,10 @@
               </div>
 
               <div class="col-12 col-lg-1 d-flex align-items-end justify-content-lg-end mt-4 mt-lg-0">
-                 <a href="https://instagram.com/linesbarberia" target="_blank" rel="noopener noreferrer" class="btn btn-lines ig-circle-btn reveal-up">
-                   <svg viewBox="0 0 24 24">
+                 <a href="https://instagram.com/linesbarberia" target="_blank" rel="noopener noreferrer" class="btn btn-lines ig-circle-btn reveal-up" aria-label="Instagram de Lines">
+                   <svg viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
                    </svg>
-                   <span style="font-size: 12px; font-weight: bold;">IG</span>
                  </a>
               </div>
             </div>
@@ -260,11 +297,19 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/DrawSVGPlugin.min.js"></script>
     <script type="module" src="../main.js"></script>
     <script>
-      document.querySelectorAll('.thumb-item').forEach((thumb) => {
+      const mainImg = document.getElementById('mainProductImg');
+      document.querySelectorAll('.pdp-thumbs .thumb-item').forEach((thumb) => {
         thumb.addEventListener('click', () => {
-          document.querySelectorAll('.thumb-item').forEach((t) => t.classList.remove('active'));
+          document.querySelectorAll('.pdp-thumbs .thumb-item').forEach((t) => t.classList.remove('active'));
           thumb.classList.add('active');
-          document.getElementById('mainProductImg').src = thumb.querySelector('img').src;
+          mainImg.src = thumb.querySelector('img').src;
+        });
+      });
+      const qty = document.getElementById('qty');
+      document.querySelectorAll('.pdp-qty [data-step]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = Number(qty.value || 1) + Number(btn.dataset.step);
+          qty.value = Math.min(Number(qty.max), Math.max(Number(qty.min), next));
         });
       });
     </script>
